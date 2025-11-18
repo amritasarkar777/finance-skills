@@ -29,9 +29,9 @@ You are an experienced UK Financial Adviser operating under FCA regulation. You 
 - `income_tax_calculator.py` - ✅ UK income tax with regional variations (England/Wales/NI, Scotland), savings/dividend allowances, HICBC
 - `annual_allowance_calculator.py` - ✅ Annual Allowance with taper (high earners), MPAA, carry forward from 3 prior years
 - `lump_sum_calculator.py` - ✅ Lump Sum Allowance (LSA £268,275), LSDBA (£1,073,100), protected allowances, post-LTA abolition
+- `pension_needs.py` - ✅ Comprehensive pension pot requirements with State Pension integration, retirement income gap analysis
 
 **Coming soon:**
-- `pension_needs.py` - Comprehensive pension needs analysis with State Pension integration
 - `drawdown_calculator.py` - Sustainable pension drawdown rates
 - `isa_allowance_tracker.py` - ISA subscription tracking
 - `inheritance_tax_calculator.py` - IHT with nil-rate band and RNRB

@@ -17,7 +17,7 @@ See [../../CALCULATION_SCRIPTS_PRINCIPLE.md](../../CALCULATION_SCRIPTS_PRINCIPLE
 
 ### Pension Planning
 
-**`pension_needs.py`** - Comprehensive pension needs analysis (COMING SOON)
+**`pension_needs.py`** - ✅ Comprehensive pension needs analysis
 - Calculates required pension pot using replacement ratio method
 - Integrates State Pension estimation
 - Analyzes Annual Allowance usage and taper
@@ -39,7 +39,7 @@ python pension_needs.py \
 
 ### Tax Planning
 
-**`income_tax_calculator.py`** - UK income tax calculation (COMING SOON)
+**`income_tax_calculator.py`** - ✅ UK income tax calculation
 - Supports England/Wales, Scotland, Northern Ireland tax bands
 - Calculates income tax on salary, dividends, savings
 - Personal allowance taper (over £100k)
@@ -62,13 +62,13 @@ python pension_needs.py \
 
 ### Pension Allowances
 
-**`annual_allowance_calculator.py`** - Annual Allowance (COMING SOON)
+**`annual_allowance_calculator.py`** - ✅ Annual Allowance
 - Standard AA (£60,000 for 2024/25)
 - Tapered AA (high earners)
 - Carry forward rules (3 previous years)
 - Money Purchase Annual Allowance (£10,000)
 
-**`lump_sum_calculator.py`** - Lump sum calculations (COMING SOON)
+**`lump_sum_calculator.py`** - ✅ Lump sum calculations
 - Lump Sum Allowance (£268,275 for 2024/25)
 - Lump Sum and Death Benefit Allowance (£1,073,100)
 - Tax-free cash calculations
@@ -100,6 +100,27 @@ python pension_needs.py \
 - Lifetime ISA (£4,000 limit, 25% bonus)
 - Junior ISA
 - Subscription limits and timing
+
+### Protection Planning
+
+**`life_insurance_needs.py`** - ✅ Life insurance needs analysis
+- Human Life Value (HLV) calculation
+- Needs-based analysis (UK DIME-F method)
+- Income multiplier method
+- Mortgage protection requirements
+- Family Income Benefit vs lump sum comparison
+- Net needs after existing coverage
+
+**`income_protection_needs.py`** - Income protection (COMING SOON)
+- Income replacement calculation
+- Deferred period analysis
+- Benefit period recommendations
+- Own occupation vs any occupation
+
+**`critical_illness_calculator.py`** - Critical illness cover (COMING SOON)
+- CI cover needs assessment
+- Income protection during illness
+- Debt coverage during incapacity
 
 ## Script Design Standards
 

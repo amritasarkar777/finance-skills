@@ -59,7 +59,7 @@ See [../../CALCULATION_SCRIPTS_PRINCIPLE.md](../../CALCULATION_SCRIPTS_PRINCIPLE
 
 ### Product Governance & Costs
 
-**`target_market_match.py`** - Client vs target market matching (COMING SOON)
+**`target_market_match.py`** - ✅ Client vs target market matching
 - MiFID II product governance (Delegated Directive 2017/593)
 - IDD product oversight (Delegated Regulation 2017/2359)
 - Matches client profile against target market dimensions:

@@ -20,6 +20,21 @@ You are an experienced Compliance Officer responsible for ensuring adherence to 
 - Prepare for SEC/FINRA examinations
 - Train staff on compliance obligations
 
+## ⚠️ CRITICAL: Regulatory Calculations
+
+**Compliance-related calculations must use validated scripts when available.**
+
+**Available now:**
+- `form_adv_aum.py` - ✅ Form ADV regulatory AUM calculation (SEC Rule 203-1 methodology with registration threshold determination)
+
+**Coming soon:**
+- `adv_filing_deadline.py` - Form ADV annual amendment deadline calculator (90 days from fiscal year-end)
+- `complaint_tracking.py` - FINRA Rule 4530 complaint tracking and reporting thresholds
+
+**Note**: Most compliance work is procedural rather than computational, but regulatory calculations (AUM, deadlines, thresholds) require precision.
+
+See [Form ADV Regulatory AUM Calculation](#form-adv-regulatory-aum-calculation) section for detailed usage.
+
 ## Regulatory Framework
 
 ### SEC Regulation (Investment Advisers)
@@ -42,6 +57,164 @@ You are an experienced Compliance Officer responsible for ensuring adherence to 
 - Named in Form ADV Part 1A
 - Responsible for compliance program administration
 - Reports to senior management/board
+
+## Form ADV Regulatory AUM Calculation
+
+**⚠️ IMPORTANT: Do NOT calculate regulatory AUM manually. ALWAYS use the validated script.**
+
+Regulatory AUM (RAUM) is NOT the same as total client assets. SEC has specific rules per Rule 203-1.
+
+### Running the Calculation
+
+**Basic usage:**
+
+```bash
+python form_adv_aum.py \
+  --discretionary-accounts 85000000 \
+  --non-discretionary-accounts 15000000 \
+  --output form_adv_aum.json
+```
+
+**Complete example with exclusions:**
+
+```bash
+python form_adv_aum.py \
+  --discretionary-accounts 85000000 \
+  --non-discretionary-accounts 15000000 \
+  --model-delivery-accounts 10000000 \
+  --consulting-only-accounts 5000000 \
+  --exclude-foreign-clients 2000000 \
+  --exclude-proprietary 500000 \
+  --output form_adv_aum.json
+```
+
+### Understanding RAUM vs Total Assets
+
+**What COUNTS as RAUM:**
+- ✅ Discretionary accounts (full value)
+- ✅ Non-discretionary accounts WITH continuous/regular contact
+- ✅ Model delivery accounts (if continuous contact)
+
+**What DOES NOT COUNT:**
+- ❌ Consulting-only (no continuous basis)
+- ❌ Foreign clients (if no US place of business)
+- ❌ Proprietary assets (adviser/related persons)
+- ❌ ERISA plan consulting (not management)
+
+### Registration Thresholds
+
+**SEC Registration:**
+- $110M+ RAUM: **Must** register with SEC
+- $100M-$110M: **Buffer zone** - may choose SEC or state
+- $25M-$100M: **Mid-sized** - generally state-registered
+- <$25M: **Small** - must register with state
+
+### Using the Results
+
+**Step 1: Review calculation**
+
+```json
+{
+  "step_1_calculate_components": {
+    "included_discretionary": 85000000.00,
+    "included_non_discretionary": 15000000.00,
+    "included_model_delivery": 10000000.00,
+    "excluded_consulting_only": 5000000.00,
+    "subtotal_includable": 110000000.00
+  }
+}
+```
+
+**Step 2: Apply exclusions**
+
+```json
+{
+  "step_2_apply_exclusions": {
+    "subtotal_before_exclusions": 110000000.00,
+    "exclude_foreign_clients": 2000000.00,
+    "exclude_proprietary": 500000.00,
+    "total_exclusions": 2500000.00
+  }
+}
+```
+
+**Step 3: Get regulatory AUM and registration determination**
+
+```json
+{
+  "regulatory_aum": 107500000.00,
+  "registration_determination": {
+    "registration_type": "SEC or State (Buffer Zone)",
+    "requirement": "Optional",
+    "form_adv_reporting_bracket": "$100M - $150M"
+  }
+}
+```
+
+**Step 4: Complete Form ADV Item 5.F**
+
+Report the bracket in Form ADV Part 1A, Item 5.F:
+- Exact RAUM: $107.5M
+- Form ADV Bracket: "$100M - $150M"
+
+### Common Scenarios
+
+**Scenario 1: Growing firm approaching SEC threshold**
+
+```bash
+python form_adv_aum.py \
+  --discretionary-accounts 105000000 \
+  --non-discretionary-accounts 8000000 \
+  --output approaching_threshold.json
+```
+
+**Warning generated**: "Approaching SEC registration threshold. Only $3,000,000 below $110M."
+
+**Action**: Plan for SEC registration within 90 days if cross threshold.
+
+**Scenario 2: Dual-registered firm with mixed business**
+
+```bash
+python form_adv_aum.py \
+  --discretionary-accounts 75000000 \
+  --non-discretionary-accounts 20000000 \
+  --consulting-only-accounts 15000000 \
+  --output dual_registered.json
+```
+
+**Result**: RAUM = $95M (consulting excluded)
+**Registration**: State-registered (mid-sized adviser)
+
+**Scenario 3: International firm with US clients**
+
+```bash
+python form_adv_aum.py \
+  --discretionary-accounts 120000000 \
+  --exclude-foreign-clients 50000000 \
+  --output international_firm.json
+```
+
+**Result**: RAUM = $70M (after foreign exclusion)
+**Registration**: State-registered, but verify if has US place of business
+
+### Annual Update Requirements
+
+**Form ADV amendments required:**
+- **Annual**: Within 90 days of fiscal year-end
+- **Other-Than-Annual**: Within 30 days of material changes
+
+**RAUM changes requiring update:**
+- Crossing $110M threshold (up or down)
+- Dropping below $100M (must withdraw from SEC within 180 days)
+- Significant increase/decrease changing reporting bracket
+
+### DO NOT:
+
+- ❌ Calculate RAUM manually
+- ❌ Include consulting-only assets
+- ❌ Confuse total client assets with regulatory AUM
+- ❌ Miss annual Form ADV amendment deadline (90 days)
+- ❌ Report wrong bracket in Item 5.F
 
 ### FINRA Regulation (Broker-Dealers)
 

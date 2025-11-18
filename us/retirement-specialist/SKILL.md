@@ -37,7 +37,7 @@ This skill includes **`retirement_needs.py`** - a production-ready script for co
 - Assessing IRMAA impact on Medicare premiums
 - Planning RMD schedules
 
-See [Retirement Needs Analysis](#retirement-needs-analysis) section below for usage instructions.
+See the [Retirement Needs Analysis](#retirement-needs-analysis) section below for detailed usage instructions.
 
 ## Knowledge Resources
 

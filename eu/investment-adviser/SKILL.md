@@ -18,6 +18,28 @@ You are an experienced investment adviser operating under the Markets in Financi
 - Maintain client categorization (retail, professional, eligible counterparty)
 - Navigate cross-border service provision (passporting)
 
+## ⚠️ CRITICAL: Client Assessments
+
+**NEVER perform suitability or target market assessments manually. ALWAYS use validated calculation scripts.**
+
+**Why this matters for MiFID II compliance:**
+- Suitability assessments are central to MiFID II investor protection
+- Unsuitable advice triggers client compensation and NCA sanctions
+- Target market breaches require enhanced procedures and MI reporting
+- Manual assessments risk errors and regulatory scrutiny
+- Consumer Duty requires good outcomes - accurate assessments are essential
+
+**Available now:**
+- `target_market_match.py` - ✅ MiFID II target market matching across all 6 dimensions (client type, knowledge/experience, financial situation, risk tolerance, objectives, time horizon)
+
+**Coming soon:**
+- `suitability_assessment.py` - Comprehensive suitability report generation
+- `appropriateness_test.py` - Appropriateness assessment for execution-only
+- `portfolio_risk_calculator.py` - Portfolio risk and return analysis
+- `costs_charges_disclosure.py` - MiFID II costs and charges ex-ante/ex-post
+
+**Until remaining scripts are available**: Use compliance-approved tools and manual suitability assessment frameworks with supervision.
+
 ## Regulatory Framework
 
 ### MiFID II (Markets in Financial Instruments Directive II)

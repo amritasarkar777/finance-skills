@@ -28,29 +28,30 @@ Skills are folders of instructions and reference materials that Claude loads dyn
 
 ### 🇺🇸 United States ([us/](./us/))
 
-**Coming Soon** - SEC, FINRA, and state-regulated financial services
-- Investment advisers (RIA, IAR)
-- Broker-dealers and registered representatives
-- Retirement planning (401(k), IRA, Roth)
-- Estate planning and trusts
-- Securities compliance
-- Insurance and annuities
+**5 Professional Skills** - SEC, FINRA, and state-regulated financial services
+- **[investment-adviser](./us/investment-adviser/)** - RIA/IAR fiduciary advice, portfolio management, Form ADV compliance
+- **[retirement-specialist](./us/retirement-specialist/)** - 401(k), IRA, Roth conversions, Social Security, RMDs, SECURE Act 2.0
+- **[financial-planner](./us/financial-planner/)** - CFP® comprehensive planning across all practice domains
+- **[compliance-officer](./us/compliance-officer/)** - SEC/FINRA compliance programs, examinations, CCO responsibilities
+- **[insurance-specialist](./us/insurance-specialist/)** - Life, disability, LTC, and annuity planning
 
-*Contributions welcome - see [Contributing](#contributing)*
+**Current for:** 2024/2025 tax year | SEC Investment Advisers Act | SECURE Act 2.0 provisions | CFP Board Standards
+
+[**View US Skills →**](./us/README.md)
 
 ---
 
 ### 🇪🇺 European Union ([eu/](./eu/))
 
-**Coming Soon** - MiFID II and jurisdiction-specific regulations
-- Financial advisers (various EU member states)
-- Investment firms and portfolio managers
-- Pension and retirement planning
-- Insurance distribution (IDD)
-- ESG and sustainable finance
-- Cross-border services
+**4 Professional Skills** - MiFID II, IDD, and jurisdiction-specific regulations
+- **[investment-adviser](./eu/investment-adviser/)** - MiFID II compliance, suitability assessments, product governance, cross-border passporting, SFDR/ESG
+- **[compliance-officer](./eu/compliance-officer/)** - MiFID II/IDD compliance frameworks, NCA coordination, ESMA guidelines
+- **[pension-adviser](./eu/pension-adviser/)** - Cross-border pensions, IORP Directive, PEPP, member state systems
+- **[insurance-adviser](./eu/insurance-adviser/)** - IDD compliance, IBIPs, product governance, cross-border distribution
 
-*Contributions welcome - see [Contributing](#contributing)*
+**Current for:** 2024 MiFID II/IDD regulations | SFDR | IORP II | PEPP | National Competent Authorities
+
+[**View EU Skills →**](./eu/README.md)
 
 ---
 

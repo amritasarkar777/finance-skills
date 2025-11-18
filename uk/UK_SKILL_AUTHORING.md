@@ -4,6 +4,12 @@
 
 **Return to**: [Main Financial Services Skills Authoring Guide](../FINANCIAL_SERVICES_SKILL_AUTHORING.md)
 
+## Quick Navigation
+
+**⚠️ CRITICAL**: [Calculation Scripts Principle](../CALCULATION_SCRIPTS_PRINCIPLE.md) - **NEVER trust LLM for financial calculations**
+
+**📁 UK Calculation Scripts**: [scripts/README.md](scripts/README.md) - Pension needs, tax, ISA calculations
+
 ## UK Regulatory Framework
 
 ### Primary Regulators
@@ -771,6 +777,94 @@ When hiring SMFs or Certified staff:
 - Regulatory references: 6 years
 - Breach notifications: Indefinitely
 ```
+
+## UK Calculation Scripts
+
+**⚠️ CRITICAL PRINCIPLE: NEVER trust LLM for financial calculations**
+
+See [Calculation Scripts Principle](../CALCULATION_SCRIPTS_PRINCIPLE.md) for complete explanation.
+
+### Available Scripts
+
+All UK financial calculation scripts are in **`scripts/`** directory. See [scripts/README.md](scripts/README.md) for complete documentation.
+
+**Pension calculations** (COMING SOON):
+- `pension_needs.py` - Comprehensive pension needs analysis
+- `annual_allowance_calculator.py` - Annual Allowance with taper
+- `lump_sum_calculator.py` - Lump Sum Allowance calculations
+- `drawdown_calculator.py` - Pension drawdown planning
+
+**Tax calculations** (COMING SOON):
+- `income_tax_calculator.py` - Income tax (England/Wales, Scotland, NI)
+- `capital_gains_calculator.py` - CGT with annual exempt amount
+- `inheritance_tax_calculator.py` - IHT with nil-rate bands
+- `ni_calculator.py` - National Insurance contributions
+
+**Investment accounts** (COMING SOON):
+- `isa_allowance_tracker.py` - ISA allowance tracking and limits
+
+### Pattern for Using Scripts in Skills
+
+**In SKILL.md, ALWAYS follow this pattern**:
+
+```markdown
+## Pension Needs Analysis
+
+**IMPORTANT**: Do NOT calculate pension needs yourself. ALWAYS use the validated script.
+
+**Run the calculation**:
+
+```bash
+python scripts/pension_needs.py \
+  --current-income [amount] \
+  --age [current_age] \
+  --retirement-age [retirement_age] \
+  --output pension_analysis.json
+```
+
+**Review the output**:
+
+The script produces detailed analysis including:
+- Required pension pot value
+- Annual/monthly contributions needed
+- State Pension estimate
+- Annual Allowance usage
+- Verification results
+
+Only proceed if `verification.verification_passed` is `true`.
+
+**Explain to client**:
+
+Use values from JSON output to explain the retirement plan and required savings.
+
+**DO NOT**:
+- ❌ Generate your own calculation code
+- ❌ Calculate values directly
+- ❌ Modify the script without testing
+```
+
+### UK-Specific Calculation Considerations
+
+**Tax Year**: April 6 - April 5 (not calendar year)
+- All tax, pension, and ISA limits follow tax year
+- Scripts must use tax year parameter, not calendar year
+- Current: 2024/25 tax year (6 April 2024 - 5 April 2025)
+
+**Regional Variations in Income Tax**:
+- England/Wales: Standard bands
+- Scotland: 6 tax bands (starter, basic, intermediate, higher, advanced, top)
+- Northern Ireland: Same as England/Wales
+- Scripts must support `--region` parameter
+
+**State Pension Complexity**:
+- New State Pension (post-April 2016): £221.20/week
+- Old State Pension (pre-April 2016): More complex calculation
+- Scripts should use simplified estimation unless full NI record available
+
+**Consumer Duty Compliance**:
+- FCA Consumer Duty requires clear, accurate calculations
+- Scripts must produce output that supports good customer outcomes
+- Verbose output helps explain calculations to clients
 
 ## Resources
 

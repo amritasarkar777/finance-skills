@@ -4,6 +4,12 @@
 
 **Return to**: [Main Financial Services Skills Authoring Guide](../FINANCIAL_SERVICES_SKILL_AUTHORING.md)
 
+## Quick Navigation
+
+**⚠️ CRITICAL**: [Calculation Scripts Principle](../CALCULATION_SCRIPTS_PRINCIPLE.md) - **NEVER trust LLM for financial calculations**
+
+**📁 EU Calculation Scripts**: [scripts/README.md](scripts/README.md) - Pension totalisation, PRIIPS costs, target market matching
+
 ## EU Regulatory Framework
 
 ### EU-Level Regulators and Authorities
@@ -635,6 +641,176 @@ Action Items:
 - **Cease distribution**: Remove from product list, inform existing clients, suggest alternatives
 
 **Document** annual review findings and decisions
+```
+
+## EU Calculation Scripts
+
+**⚠️ CRITICAL PRINCIPLE: NEVER trust LLM for financial calculations**
+
+See [Calculation Scripts Principle](../CALCULATION_SCRIPTS_PRINCIPLE.md) for complete explanation.
+
+### Available Scripts
+
+All EU financial calculation scripts are in **`scripts/`** directory. See [scripts/README.md](scripts/README.md) for complete documentation.
+
+**Pension calculations** (COMING SOON):
+- `pension_needs.py` - Pension needs analysis (adaptable to member states)
+- `pension_totalisation.py` - Cross-border pension calculation (EU Reg 883/2004)
+- `pepp_calculator.py` - Pan-European Pension Product projections
+
+**Tax calculations** (COMING SOON):
+- `tax_calculator.py` - Multi-member state income tax
+- `capital_gains_calculator.py` - CGT by member state
+- `wealth_tax_calculator.py` - Wealth tax (ES, FR, CH)
+
+**Product governance & costs** (COMING SOON):
+- `target_market_match.py` - Client vs target market matching
+- `priips_kid_costs.py` - PRIIPS cost calculations (RIY, total costs)
+- `mifid_costs_charges.py` - MiFID II costs and charges disclosure
+
+**Sustainability** (COMING SOON):
+- `sfdr_pai_calculator.py` - Principal Adverse Impacts (PAI) calculation
+- `taxonomy_alignment.py` - EU Taxonomy alignment calculation
+
+**Investment calculations** (COMING SOON):
+- `ucits_risk_calculator.py` - UCITS risk metrics (SRRI, VaR)
+- `aifm_leverage_calculator.py` - AIFM leverage calculation
+- `suitability_score.py` - Quantitative suitability scoring
+
+### Pattern for Using Scripts in Skills
+
+**In SKILL.md, ALWAYS follow this pattern**:
+
+```markdown
+## Pension Needs Analysis
+
+**IMPORTANT**: Do NOT calculate pension needs yourself. ALWAYS use the validated script.
+
+**Run the calculation**:
+
+```bash
+python scripts/pension_needs.py \
+  --current-income [amount] \
+  --age [current_age] \
+  --retirement-age [retirement_age] \
+  --member-state [DE/FR/IT/etc] \
+  --output pension_analysis.json
+```
+
+**Review the output**:
+
+The script produces detailed analysis including:
+- Required pension pot value
+- Annual/monthly contributions needed
+- State pension estimate (member state specific)
+- Tax treatment
+- Verification results
+
+Only proceed if `verification.verification_passed` is `true`.
+
+**Explain to client**:
+
+Use values from JSON output to explain the retirement plan.
+
+**DO NOT**:
+- ❌ Generate your own calculation code
+- ❌ Calculate values directly
+- ❌ Modify the script without testing
+```
+
+### EU-Specific Calculation Considerations
+
+**Multi-Member State Complexity**:
+- 27 member states with different rules
+- Scripts must support `--member-state` parameter
+- Document which member states are supported
+- For unsupported states, refer to NCA guidance
+
+**Regulations vs Directives**:
+- **Regulations** (MiFID II, PRIIPS, SFDR): Same calculation across all member states
+- **Directives** (IDD, Pensions): Member states transpose differently, scripts must handle variations
+
+**Cross-Border Scenarios**:
+- Pension totalisation: Client worked in multiple member states
+- Scripts implement EU Regulation 883/2004 coordination rules
+- Pro-rata calculation method required
+
+**Language and Currency**:
+- Scripts output in English
+- Regulatory references in original language + English translation
+- Support EUR and member state currencies (PLN, SEK, DKK, etc.)
+- Use `--currency` parameter
+
+**Product Governance - Target Market Matching**:
+- MiFID II/IDD require assessment of 6 target market dimensions
+- Scripts calculate compatibility score (Compatible/Neutral/Negative)
+- Output must be documented in suitability report
+
+**PRIIPS KID Costs**:
+- Reduction in Yield (RIY) calculation per Delegated Regulation (EU) 2017/653
+- Scripts must implement exact EU methodology (no variations)
+- Critical for regulatory compliance
+
+**Sustainability Calculations (SFDR)**:
+- Principal Adverse Impacts (PAI) calculation
+- 14 mandatory PAI indicators + optional indicators
+- Taxonomy alignment calculation (6 environmental objectives)
+- Scripts implement Delegated Regulation (EU) 2022/1288 formulas
+
+### Example: Target Market Matching Script
+
+```markdown
+## Assess Target Market Match
+
+**IMPORTANT**: Do NOT assess target market match manually. ALWAYS use the script.
+
+**Run the calculation**:
+
+```bash
+python scripts/target_market_match.py \
+  --product-target-market product_tm.json \
+  --client-profile client.json \
+  --output match_assessment.json
+```
+
+**Input format** (`product_tm.json`):
+```json
+{
+  "client_type": ["retail", "professional"],
+  "knowledge_experience": ["informed", "advanced"],
+  "financial_situation": ["can_bear_limited_loss", "can_bear_total_loss"],
+  "risk_tolerance": ["medium-high", "high"],
+  "objectives_needs": ["growth", "long_term"],
+  "distribution_strategy": ["advised"]
+}
+```
+
+**Output** (`match_assessment.json`):
+```json
+{
+  "overall_match": "compatible",
+  "dimension_matches": {
+    "client_type": "compatible",
+    "knowledge_experience": "compatible",
+    "financial_situation": "neutral",
+    "risk_tolerance": "compatible",
+    "objectives_needs": "compatible",
+    "distribution_strategy": "compatible"
+  },
+  "explanation": "Client profile matches 5 of 6 target market dimensions...",
+  "recommendation": "Product suitable for client"
+}
+```
+
+**Explain to client**:
+
+Document in suitability report:
+- Target market assessment result
+- Which dimensions match
+- If "neutral" or "negative", explain why product still suitable (if applicable)
+- MiFID II Article 25 compliance
+
+**DO NOT manually assess target market match - use the script.**
 ```
 
 ## Resources

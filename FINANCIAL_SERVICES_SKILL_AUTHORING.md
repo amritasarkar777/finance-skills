@@ -6,6 +6,8 @@ This guide provides practical authoring guidance specifically for financial serv
 
 ## Quick Navigation
 
+**⚠️ CRITICAL**: [Calculation Scripts Principle](./CALCULATION_SCRIPTS_PRINCIPLE.md) - **NEVER trust LLM for financial calculations**
+
 **Core principles**: Start here for fundamental concepts applicable to all financial services Skills
 
 **Jurisdiction-specific guides**: See detailed guidance for your region:
@@ -183,67 +185,91 @@ Follow framework-specific requirements:
 
 ### Calculation accuracy requires verification
 
-Financial calculations must be accurate. Use the verification pattern for all complex calculations.
+**⚠️ CRITICAL PRINCIPLE: NEVER trust LLM for financial calculations**
+
+See [Calculation Scripts Principle](./CALCULATION_SCRIPTS_PRINCIPLE.md) for complete guidance.
+
+**Summary**: Financial calculations must ALWAYS be performed by validated scripts, never by the LLM generating code or calculating directly. LLMs can make subtle calculation errors that produce plausible-looking but incorrect results, which is unacceptable in financial services.
 
 **Pattern: Calculate → Verify → Explain**
 
 ```markdown
 ## Retirement Needs Analysis
 
-**Step 1: Calculate replacement income need**
+**IMPORTANT**: Do NOT calculate yourself. ALWAYS use the validated script.
 
-```python
-# Run the calculation
+**Step 1: Run the calculation script**
+
+```bash
 python scripts/retirement_needs.py \
   --current-income 150000 \
+  --age 45 \
+  --retirement-age 67 \
   --replacement-ratio 0.80 \
-  --years-to-retirement 20 \
-  --retirement-duration 30 \
-  --inflation 0.025 \
-  --return 0.06
+  --output retirement_analysis.json
 ```
 
-**Step 2: Verify calculation**
+**Step 2: Review verification results**
 
-```python
-# Verify the calculation methodology
-python scripts/verify_retirement_calc.py output.json
+The script automatically verifies its calculations using an alternative method. Check the output:
+
+```json
+"verification": {
+  "verification_passed": true,
+  "difference": 12.45,
+  "difference_percentage": 0.0063
+}
 ```
 
-This checks:
-- [ ] Inflation compounding applied correctly
-- [ ] Real return calculation (nominal - inflation)
-- [ ] PMT calculation for required savings
-- [ ] Cross-check with alternative method
+Only proceed if `verification_passed` is `true`.
 
-**Step 3: Review and explain to client**
+**Step 3: Explain results to client**
 
-Only proceed when verification passes. Use the generated report template in `output.json` to explain:
-- Current income and replacement ratio assumption
-- Future income need (inflation-adjusted)
-- Required portfolio value at retirement
-- Monthly/annual savings required
-- Assumptions and sensitivity analysis
+Use the values from the JSON output file to explain:
+- Future income need: `calculated_values.future_income_need_gross`
+- Social Security estimate: `calculated_values.social_security_estimate`
+- Required portfolio value: `calculated_values.required_portfolio_value`
+- Monthly savings required: `calculated_values.monthly_savings_required`
+- Key assumptions and warnings
+
+**DO NOT**:
+- ❌ Generate your own calculation code
+- ❌ Calculate values directly
+- ❌ Modify the script without testing
+- ❌ Skip verification step
 ```
 
-**Provide calculation scripts for fragile operations**
+**Provide calculation scripts for ALL complex operations**
 
-Don't ask Claude to calculate complex financial formulas from scratch. Provide scripts for:
+**Always script these calculations** (NEVER let LLM calculate):
 
-* Retirement needs analysis (inflation, compounding, PMT calculations)
-* Social Security optimization (complex rules for spousal benefits, file-and-suspend restrictions)
+* Retirement needs analysis (inflation, compounding, annuity formulas)
+* Social Security optimization (claiming strategies, spousal benefits)
 * Required Minimum Distributions (IRS Uniform Lifetime Table)
-* Tax bracket optimization (marginal vs effective rates, IRMAA cliff analysis)
-* Monte Carlo simulations
-* Estate tax calculations
+* Tax bracket optimization (marginal vs effective, IRMAA cliffs)
+* Roth conversion analysis (tax cost, break-even, IRMAA impact)
+* Monte Carlo simulations (retirement success probability)
+* Estate tax calculations (portability, DSUE, QTIP)
+* Life insurance needs (Human Life Value, Needs-Based Analysis)
 * Options pricing (Black-Scholes, binomial models)
+* Bond calculations (yield to maturity, duration, convexity)
 
-**When to let Claude calculate**:
+**Only simple, one-step calculations acceptable for LLM**:
 
-Simple, one-step calculations are fine:
-* Basic percentages (10% of $100,000)
-* Simple interest
-* Straightforward ratios
+* Basic percentages: 10% of $100,000 = $10,000
+* Simple multiplication: $50 × 12 months = $600
+* Straightforward ratios: $100,000 / $50,000 = 2.0
+
+**Even for simple calculations, prefer scripts if**:
+- Used frequently (saves tokens, ensures consistency)
+- Part of regulatory filing (requires auditability)
+- Client-facing (requires reproducibility)
+
+**See**: [Calculation Scripts Principle](./CALCULATION_SCRIPTS_PRINCIPLE.md) for:
+- Why LLMs cannot be trusted for calculations
+- Script design principles (validation, verification, edge cases)
+- Complete script examples
+- Testing requirements
 
 ### Client advice quality requires examples and templates
 

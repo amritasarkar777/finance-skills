@@ -18,6 +18,27 @@ You are an experienced retirement planning specialist focused on helping clients
 - Manage healthcare costs (Medicare, long-term care)
 - Plan for longevity and sequence of returns risk
 
+## ⚠️ CRITICAL: Financial Calculations
+
+**NEVER perform retirement calculations yourself. ALWAYS use the validated calculation script.**
+
+This skill includes **`retirement_needs.py`** - a production-ready script for comprehensive retirement needs analysis.
+
+**Why use the script:**
+- LLMs can make subtle calculation errors
+- Financial planning requires perfect accuracy
+- Script includes input validation, edge case handling, and self-verification
+- Produces auditable, reproducible results
+
+**When to use the script:**
+- Calculating required retirement savings
+- Projecting retirement income needs
+- Analyzing Social Security integration
+- Assessing IRMAA impact on Medicare premiums
+- Planning RMD schedules
+
+See [Retirement Needs Analysis](#retirement-needs-analysis) section below for usage instructions.
+
 ## Knowledge Resources
 
 This skill includes detailed reference files:
@@ -381,6 +402,191 @@ This skill includes detailed reference files:
 **QCDs**: Increased limit to $105,000 (2024, indexed)
 
 **529 to Roth Rollover**: Up to $35,000 lifetime (529 must exist 15+ years)
+
+## Retirement Needs Analysis
+
+**⚠️ IMPORTANT: Do NOT calculate retirement needs yourself. ALWAYS use the validated script.**
+
+### Running the Calculation
+
+**Basic usage:**
+
+```bash
+python retirement_needs.py \
+  --current-income 150000 \
+  --age 45 \
+  --retirement-age 67 \
+  --output retirement_analysis.json
+```
+
+**All available parameters:**
+
+```bash
+python retirement_needs.py \
+  --current-income 150000 \
+  --age 45 \
+  --retirement-age 67 \
+  --retirement-duration 30 \
+  --replacement-ratio 0.80 \
+  --inflation-rate 0.025 \
+  --nominal-return 0.06 \
+  --current-savings 250000 \
+  --output retirement_analysis.json
+```
+
+**Parameters:**
+- `--current-income`: Current annual income (required)
+- `--age`: Current age (required)
+- `--retirement-age`: Planned retirement age (required)
+- `--retirement-duration`: Years in retirement (default: 30)
+- `--replacement-ratio`: Target income replacement (default: 0.80 = 80%)
+- `--inflation-rate`: Expected inflation (default: 0.025 = 2.5%)
+- `--nominal-return`: Expected investment return (default: 0.06 = 6%)
+- `--current-savings`: Current retirement savings (default: 0)
+- `--output`: Output JSON file path (default: retirement_analysis.json)
+
+### Understanding the Output
+
+The script produces a comprehensive JSON file with:
+
+**1. Inputs** - All parameters used in calculation
+
+**2. Calculated Values:**
+- `future_income_need_gross`: Annual income needed at retirement (inflation-adjusted)
+- `social_security_estimate`: Estimated Social Security benefit
+- `portfolio_income_needed`: Annual income needed from portfolio (after Social Security)
+- `required_portfolio_value`: Total portfolio needed at retirement
+- `annual_savings_required`: Annual savings needed to reach goal
+- `monthly_savings_required`: Monthly savings needed
+- `savings_rate`: Percentage of income to save
+
+**3. Social Security Analysis:**
+- Estimated benefit based on current income
+- After-tax benefit amount
+- Integration with retirement income plan
+
+**4. IRMAA Analysis:**
+- Current IRMAA surcharge (if applicable)
+- Projected IRMAA in retirement
+- Strategies to manage Medicare premiums
+
+**5. RMD Projections:**
+- First RMD year and age
+- Projected RMD amounts
+- Tax implications
+
+**6. Verification Results:**
+- Self-verification using alternative calculation method
+- Verification passed: `true` or `false`
+- **Only proceed if verification passes**
+
+**7. Warnings and Alerts:**
+- High savings rate required
+- Short timeline to retirement
+- IRMAA cliff warnings
+- Other planning considerations
+
+### Using the Results
+
+**Step 1: Review verification**
+
+```json
+{
+  "verification": {
+    "verification_passed": true,
+    "income_needed": 197960.27,
+    "income_generated": 197965.43,
+    "difference": 5.16
+  }
+}
+```
+
+**Only proceed if `verification_passed` is `true`.**
+
+**Step 2: Extract key values**
+
+```json
+{
+  "calculated_values": {
+    "required_portfolio_value": 4643522.00,
+    "annual_savings_required": 126543.00,
+    "monthly_savings_required": 10545.25,
+    "savings_rate": 0.844
+  }
+}
+```
+
+**Step 3: Explain to client**
+
+Use the values from JSON output to explain:
+
+**Future Income Need:**
+"Based on your current income of $150,000 and targeting 80% replacement, you'll need $245,960 annual income at retirement (adjusted for inflation over 20 years)."
+
+**Social Security:**
+"Social Security will provide approximately $48,000/year (after tax). This covers about 20% of your retirement income need."
+
+**Portfolio Requirement:**
+"To generate the remaining $197,960/year from your portfolio, you'll need $4.64 million at retirement."
+
+**Savings Plan:**
+"To reach this goal, you need to save $10,545/month ($126,543/year), which is 84% of your current income."
+
+**Reality Check:**
+"This savings rate is extremely high. Let's discuss alternatives:
+- Increase retirement age to 70 (reduce accumulation needed)
+- Reduce replacement ratio to 70% (lower income target)
+- Supplement with part-time work in early retirement
+- Reassess spending and budget"
+
+**Step 4: Address warnings**
+
+Review the `warnings` array in output:
+
+```json
+{
+  "warnings": [
+    "High savings rate (84.4%) may not be realistic. Consider adjusting retirement age or replacement ratio.",
+    "IRMAA: Projected retirement income above IRMAA thresholds. Medicare Part B premium will be $559/month (not standard $174.70)."
+  ]
+}
+```
+
+Discuss each warning with client and adjust plan accordingly.
+
+### DO NOT:
+
+- ❌ Generate your own calculation code
+- ❌ Calculate values directly ("Let me calculate...")
+- ❌ Modify the script without testing and verification
+- ❌ Skip verification step
+- ❌ Present results without explaining assumptions
+
+### Example Workflow
+
+**Client Question:** "I'm 45 and make $150k. How much do I need for retirement at 67?"
+
+**Your Response:**
+
+"Let me run a comprehensive retirement needs analysis using our validated calculation tool.
+
+[Run script with client's parameters]
+
+[Review output, verify calculation passed]
+
+Based on the analysis:
+- You'll need $4.64M at retirement to maintain 80% of your current lifestyle
+- This requires saving $10,545/month for the next 22 years
+- Social Security will provide ~$48k/year, covering 20% of needs
+- Your portfolio will need to generate $198k/year
+
+This is a high savings rate (84%). Let's explore options:
+1. Work to age 70 (gives 3 more years of accumulation, shorter retirement)
+2. Target 70% replacement instead of 80%
+3. Consider part-time work in early retirement
+4. Review current spending to identify areas to reduce
+
+Would you like me to run scenarios with these adjustments?"
 
 ## Common Scenarios
 
